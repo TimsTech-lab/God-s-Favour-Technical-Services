@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFTSLIMITED | Oil & Gas Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Rajdhani', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'safety-orange': '#FF6B35',
+                        'industrial-blue': '#004E89',
+                        'steel-gray': '#2D3748',
+                        'dark-navy': '#1A202C',
+                        'energy-yellow': '#F6AD55',
+                        'pipe-silver': '#A0AEC0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .page {
+            display: none;
+            animation: pageFadeIn 0.5s ease-out;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B35;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .service-card {
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card {
+            transition: all 0.4s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .hero-pattern {
+            background-image: 
+                linear-gradient(45deg, rgba(0, 78, 137, 0.9) 0%, rgba(26, 32, 44, 0.95) 100%),
+                url("images/IMG-20231004-WA0008.jpg");
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Industrial elements */
+        .pipe-decoration {
+            background: linear-gradient(90deg, #A0AEC0 0%, #718096 50%, #A0AEC0 100%);
+            height: 4px;
+            position: relative;
+        }
+        
+        .pipe-decoration::before,
+        .pipe-decoration::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FF6B35;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .pipe-decoration::before { left: 20%; }
+        .pipe-decoration::after { right: 20%; }
+
+        .safety-stripe {
+            background: repeating-linear-gradient(
+                45deg,
+                #FF6B35,
+                #FF6B35 10px,
+                #1A202C 10px,
+                #1A202C 20px
+            );
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A202C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B35;
+            border-radius: 5px;
+        }
+
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B35 0%, #E55629 100%);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .counter-animation {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .contact-methods {
+            display: contents;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            display:grid;
+            align-items:baseline;
+            gap: 1rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            border-color: var(--sky-blue);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .contact-card.whatsapp .contact-icon {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #16a34a;
+        }
+
+        .contact-card.facebook .contact-icon {
+           background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: rgb(48, 48, 244);
+        }
+        .contact-card.instagram .contact-icon {
+           background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: rgb(238, 71, 71);
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .contact-details h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .logo-icon{
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body class="font-body bg-white text-steel-gray antialiased">
+
+    <!-- Top Bar -->
+    <div class="bg-dark-navy text-white py-2 text-sm">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-2">
+                    <i class="fas fa-phone-alt text-safety-orange"></i>
+                    +234 813 102 6504
+                </span>
+                <span class="hidden sm:flex items-center gap-2">
+                    <i class="fas fa-envelope text-safety-orange"></i>
+                    godsfavourtechnical@gmail.com
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-2">
+                    <i class="fas fa-hard-hat text-safety-orange"></i>
+                    NMDPRA Certified
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 w-full bg-white/95 backdrop-blur-md z-50 shadow-md" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-industrial-blue to-dark-navy rounded-lg flex items-center justify-center text-white shadow-lg">
+                       <div class="logo-icon">💧</div>`
+                    </div>
+                    <div class="hidden sm:block">
+                        
+                        <span class="font-display text-xl font-bold text-dark-navy block leading-tight">GOD'S FAVOUR</span>
+                        <span class="text-xs text-safety-orange font-semibold tracking-wider uppercase">Technical Services Ltd</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#" onclick="navigateTo('home')" class="nav-link text-sm font-semibold uppercase tracking-wider" data-page="home">Home</a>
+                    <a href="#" onclick="navigateTo('about')" class="nav-link text-sm font-semibold uppercase tracking-wider" data-page="about">About Us</a>
+                    <a href="#" onclick="navigateTo('services')" class="nav-link text-sm font-semibold uppercase tracking-wider" data-page="services">Services</a>
+                    <a href="#" onclick="navigateTo('projects')" class="nav-link text-sm font-semibold uppercase tracking-wider" data-page="projects">Projects</a>
+                    <a href="#" onclick="navigateTo('contact')" class="nav-link text-sm font-semibold uppercase tracking-wider" data-page="contact">Contact</a>
+                </div>
+
+                <!-- CTA & Mobile Menu -->
+                <div class="flex items-center gap-4">
+                    <button onclick="navigateTo('quote')" class="hidden md:block btn-primary px-6 py-2.5 rounded text-white font-semibold text-sm uppercase tracking-wider">
+                        Request Quote
+                    </button>
+                    <button class="lg:hidden p-2 text-steel-gray" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white z-50 shadow-2xl lg:hidden">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-8">
+                <span class="font-display text-xl font-bold">Menu</span>
+                <button onclick="toggleMobileMenu()" class="p-2 text-steel-gray hover:text-safety-orange">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div class="space-y-1">
+                <a href="#" onclick="navigateTo('home'); toggleMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-gray-100 font-medium" data-page="home">Home</a>
+                <a href="#" onclick="navigateTo('about'); toggleMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-gray-100 font-medium" data-page="about">About Us</a>
+                <a href="#" onclick="navigateTo('services'); toggleMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-gray-100 font-medium" data-page="services">Services</a>
+                <a href="#" onclick="navigateTo('projects'); toggleMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-gray-100 font-medium" data-page="projects">Projects</a>
+                <a href="#" onclick="navigateTo('contact'); toggleMobileMenu()" class="block py-3 px-4 rounded-lg hover:bg-gray-100 font-medium" data-page="contact">Contact Us</a>
+            </div>
+            <div class="mt-8 pt-6 border-t">
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-3 text-gray-600">
+                        <i class="fas fa-phone-alt text-safety-orange"></i>
+                         +234 813 102 6504
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-600">
+                        <i class="fas fa-envelope text-safety-orange"></i>
+                        godsfavourtechnical@gmail.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleMobileMenu()"></div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center hero-pattern overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="images/IMG-20231004-WA0008.jpg" 
+                     alt="Oil rig at sunset" 
+                     class="w-full h-full object-cover opacity-30">
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10 pt-20">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-safety-orange/20 border border-safety-orange/30 rounded-full mb-6">
+                        <i class="fas fa-certificate text-safety-orange"></i>
+                        <span class="text-safety-orange font-semibold text-sm uppercase tracking-wider">GFTSL</span>
+                    </div>
+                    
+                    <h1 class="font-display text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                        Engineering Excellence <br>
+                        <span class="text-safety-orange">In Energy</span>
+                    </h1>
+                    
+                    <p class="text-gray-300 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+                        God's Favour Technical Services Limited delivers world-class mechanical services, 
+                        pipeline construction, and petroleum facility construction/maintenance across Nigeria's energy sector.
+                    </p>
+                    
+                    <div class=" sm:flex-row gap-4">
+                        <button onclick="navigateTo('services')" class="btn-primary px-8 py-4 rounded text-white font-semibold uppercase tracking-wider flex items-center justify-center gap-2">
+                            Our Services <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button onclick="navigateTo('quote')" class="px-8 py-4 border-2 border-white text-white rounded font-semibold uppercase tracking-wider hover:bg-white hover:text-dark-navy transition-all">
+                            Get Free Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="absolute bottom-0 left-0 w-full bg-dark-navy/90 backdrop-blur border-t border-safety-orange/30">
+                <div class="container mx-auto px-4 py-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div>
+                            <div class="text-3xl md:text-4xl font-display font-bold text-safety-orange counter" data-target="8">0</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider mt-1">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl font-display font-bold text-safety-orange counter" data-target="60+">0</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider mt-1">Projects Completed</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl font-display font-bold text-safety-orange counter" data-target="18">0</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider mt-1">State Covered</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl font-display font-bold text-safety-orange counter" data-target="98">0</div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider mt-1">% Safety Record</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <span class="text-safety-orange font-semibold uppercase tracking-wider text-sm">What We Do</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-dark-navy mt-2 mb-4">Core Services</h2>
+                    <div class="pipe-decoration max-w-md mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card bg-gray-50 p-8 rounded-xl border-l-4 border-safety-orange hover:shadow-xl">
+                        <div class="w-16 h-16 bg-safety-orange/10 rounded-lg flex items-center justify-center text-safety-orange text-3xl mb-6">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-3">Gas Skid Fabrication</h3>
+                        <p class="text-gray-600 mb-4">Design, fabrication, installation, and maintenance of pipeline systems for moveable or stationed gas.</p>
+                        <a href="#" onclick="navigateTo('services')" class="text-safety-orange font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                            Learn More <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+
+                    <div class="service-card bg-gray-50 p-8 rounded-xl border-l-4 border-industrial-blue hover:shadow-xl">
+                        <div class="w-16 h-16 bg-industrial-blue/10 rounded-lg flex items-center justify-center text-industrial-blue text-3xl mb-6">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-3">Gas Plant Construction</h3>
+                        <p class="text-gray-600 mb-4">Design, construction, installation, and maintenance of pipeline systems for gas station.</p>
+                        <a href="#" onclick="navigateTo('services')" class="text-industrial-blue font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                            Learn More <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+
+                    <div class="service-card bg-gray-50 p-8 rounded-xl border-l-4 border-energy-yellow hover:shadow-xl">
+                        <div class="w-16 h-16 bg-energy-yellow/10 rounded-lg flex items-center justify-center text-energy-yellow text-3xl mb-6">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-3">Petroleum Station Construction</h3>
+                        <p class="text-gray-600 mb-4">Skilled technical personnel including welders, engineers, riggers, and safety officers.</p>
+                        <a href="#" onclick="navigateTo('services')" class="text-energy-yellow font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                            Learn More <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="navigateTo('services')" class="px-8 py-3 border-2 border-dark-navy text-dark-navy rounded font-semibold uppercase tracking-wider hover:bg-dark-navy hover:text-white transition-all">
+                        View All Services
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-24 bg-dark-navy text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=2000&q=80" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="text-safety-orange font-semibold uppercase tracking-wider text-sm">Why Choose Us</span>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 mb-6">Trusted By Industry Leaders</h2>
+                        <p class="text-gray-300 leading-relaxed mb-8">
+                            With over 8 years of operational excellence, we've built a reputation for delivering 
+                            projects on time, within budget, and to the highest safety standards. Our commitment 
+                            to Nigerian content development sets us apart.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-safety-orange rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-shield-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg font-bold mb-1">Uncompromising Safety</h3>
+                                    <p class="text-gray-400 text-sm">Zero LTI record maintained across 60+ projects</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-safety-orange rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg font-bold mb-1">On-Time Delivery</h3>
+                                    <p class="text-gray-400 text-sm">98% of projects completed ahead of schedule</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-safety-orange rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-award text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display text-lg font-bold mb-1">Certified Excellence</h3>
+                                    <p class="text-gray-400 text-sm">NMDPRA certified</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=400&q=80" class="rounded-lg w-full h-48 object-cover">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=80" class="rounded-lg w-full h-48 object-cover mt-8">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=400&q=80" class="rounded-lg w-full h-48 object-cover">
+                        <img src="images/home2.jpg" class="rounded-lg w-full h-48 object-cover mt-8">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Projects Preview -->
+        <section class="py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <span class="text-safety-orange font-semibold uppercase tracking-wider text-sm">Portfolio</span>
+                        <h2 class="font-display text-4xl font-bold text-dark-navy mt-2">Featured Projects</h2>
+                    </div>
+                    <a href="#" onclick="navigateTo('projects')" class="hidden md:flex items-center gap-2 text-safety-orange font-semibold hover:gap-3 transition-all">
+                        View All Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="project-card relative rounded-xl overflow-hidden group cursor-pointer" onclick="navigateTo('projects')">
+                        <img src="images/plant.jpg" class="w-full h-80 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/50 to-transparent opacity-90 transition-opacity">
+                            <div class="absolute bottom-0 left-0 p-6">
+                                <span class="text-safety-orange text-sm font-semibold uppercase tracking-wider">AYM Shafa Limited</span>
+                                <h3 class="text-white font-display text-xl font-bold mt-1">Gas Plant Construction</h3>
+                                <p class="text-gray-300 text-sm mt-2">100MT</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card relative rounded-xl overflow-hidden group cursor-pointer" onclick="navigateTo('projects')">
+                        <img src="images/IMG-20230912-WA0012.jpg" class="w-full h-80 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/50 to-transparent opacity-90 transition-opacity">
+                            <div class="absolute bottom-0 left-0 p-6">
+                                <span class="text-safety-orange text-sm font-semibold uppercase tracking-wider">HYDE Energy</span>
+                                <h3 class="text-white font-display text-xl font-bold mt-1">Gas Plant Construction</h3>
+                                <p class="text-gray-300 text-sm mt-2">30MT</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card relative rounded-xl overflow-hidden group cursor-pointer" onclick="navigateTo('projects')">
+                        <img src="images/IMG-20231004-WA0008.jpg" class="w-full h-80 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-dark-navy via-dark-navy/50 to-transparent opacity-90 transition-opacity">
+                            <div class="absolute bottom-0 left-0 p-6">
+                                <span class="text-safety-orange text-sm font-semibold uppercase tracking-wider">RainOil Gas Limited</span>
+                                <h3 class="text-white font-display text-xl font-bold mt-1">Gas Plant Construction</h3>
+                                <p class="text-gray-300 text-sm mt-2">60MT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:hidden text-center mt-8">
+                    <a href="#" onclick="navigateTo('projects')" class="inline-flex items-center gap-2 text-safety-orange font-semibold">
+                        View All Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients -->
+        <section class="py-16 bg-white border-t">
+            <div class="container mx-auto px-4">
+                <p class="text-center text-gray-500 text-sm uppercase tracking-wider mb-8">Trusted By Leading Energy Companies</p>
+                <div class="flex flex-wrap justify-center items-center gap-12 opacity-60">
+                    <div class="flex items-center gap-2 text-2xl font-bold text-dark-navy">
+                        <i class="fas fa-fire"></i> AYM Shafa Limited
+                    </div>
+                    <div class="flex items-center gap-2 text-2xl font-bold text-dark-navy">
+                        <i class="fas fa-industry"></i> Master Energy
+                    </div>
+                    <div class="flex items-center gap-2 text-2xl font-bold text-dark-navy">
+                        <i class="fas fa-gas-pump"></i> RainOil Gas Limited
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== ABOUT US PAGE ==================== -->
+    <div id="about" class="page">
+        <!-- Hero -->
+        <section class="bg-dark-navy text-white py-24 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">About Us</h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Building Nigeria's energy infrastructure with excellence, integrity, and innovation since 2019</p>
+            </div>
+        </section>
+
+        <!-- Company Profile -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="text-safety-orange font-semibold uppercase tracking-wider text-sm">Company Profile</span>
+                        <h2 class="font-display text-4xl font-bold text-dark-navy mt-2 mb-6">God's Favour Technical Services Limited</h2>
+                        
+                        <div class="space-y-4 text-gray-600 leading-relaxed">
+                            <p>
+                                God's Favour Technical Services Limited (GFTSL) is a wholly Nigerian-owned mechanical services company 
+                                incorporated in 2020 under the Companies and Allied Matters Act of Nigeria. We are licensed by the Nigeria Midstream and Downstream
+                                Regulatory Authority (NMDPR), and also had Midstream and Downstream Oil & Gas Industry Service Permit (MDOGISP).
+                            </p>
+                            <p>
+                                With our operation office in Lagos, we provide comprehensive technical services to major IOCs, NOCs, and indigenous operators across Nigeria's upstream, midstream, 
+                                and downstream sectors.
+                            </p>
+                            <p>
+                                Our workforce comprises with skilled personnel including petroleum engineers, mechanical engineers, 
+                                welding inspectors, HSE officers, and specialized technicians—all trained to international standards.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-6 mt-8 pt-8 border-t">
+                            <div class="text-center">
+                                <div class="text-3xl font-display font-bold text-safety-orange">2020</div>
+                                <div class="text-sm text-gray-500">Year Established</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-display font-bold text-safety-orange">60+</div>
+                                <div class="text-sm text-gray-500">Project Executed</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-display font-bold text-safety-orange">1</div>
+                                <div class="text-sm text-gray-500">Office Locations</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-safety-orange/20 rounded-lg"></div>
+                        <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-industrial-blue/20 rounded-lg"></div>
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" 
+                             alt="Oil rig operations" 
+                             class="relative rounded-2xl shadow-2xl w-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision & Mission -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-dark-navy text-white p-10 rounded-2xl">
+                        <div class="w-16 h-16 bg-safety-orange rounded-lg flex items-center justify-center text-3xl mb-6">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-4">Our Vision</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Our main goal is safety of lives and properties, for the broad usage of the LPG gas in companies and LPG Plants. We are determined to use world class equipments and technology to deliver quality and excellent services to LPG companies, and clients 
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-2xl border-2 border-safety-orange/20">
+                        <div class="w-16 h-16 bg-industrial-blue/10 rounded-lg flex items-center justify-center text-industrial-blue text-3xl mb-6">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-4">Our Mission</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            To deliver world-class technical services to the energy sector through innovative solutions, 
+                            skilled workforce development, and unwavering commitment to safety, quality, and environmental stewardship.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl font-bold text-dark-navy mb-4">Our Core Values</h2>
+                    <div class="pipe-decoration max-w-md mx-auto"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                        <div class="w-20 h-20 bg-safety-orange/10 rounded-full flex items-center justify-center text-safety-orange text-3xl mx-auto mb-4">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Safety First</h3>
+                        <p class="text-gray-600 text-sm">Zero compromise on health, safety, and environmental standards</p>
+                    </div>
+
+                    <div class="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                        <div class="w-20 h-20 bg-industrial-blue/10 rounded-full flex items-center justify-center text-industrial-blue text-3xl mx-auto mb-4">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Integrity</h3>
+                        <p class="text-gray-600 text-sm">Honest, ethical, and transparent in all our dealings</p>
+                    </div>
+
+                    <div class="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                        <div class="w-20 h-20 bg-energy-yellow/10 rounded-full flex items-center justify-center text-energy-yellow text-3xl mx-auto mb-4">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Innovation</h3>
+                        <p class="text-gray-600 text-sm">Continuous improvement and adoption of new technologies</p>
+                    </div>
+
+                    <div class="text-center p-8 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                        <div class="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 text-3xl mx-auto mb-4">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Partnership</h3>
+                        <p class="text-gray-600 text-sm">Building lasting relationships with clients and communities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="py-20 bg-dark-navy text-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-4xl font-bold mb-4">NIGERIAN MIDSTEAM AND DOWNSTREAM PETROLEUM REGULATORY AUTHORITY PERMITS</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white/5 backdrop-blur p-6 rounded-xl border border-white/10 text-center">
+                        <i class="fas fa-hard-hat text-safety-orange text-4xl mb-4"></i>
+                        <h3 class="font-bold mb-1">MAJOR CATEGORY <br>Surface Storage Tank</h3>
+                        <p class="text-gray-400 text-sm">INSPECTION AND INTEGRITY TEST</p>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur p-6 rounded-xl border border-white/10 text-center">
+                        <i class="fas fa-hard-hat text-safety-orange text-4xl mb-4"></i>
+                        <h3 class="font-bold mb-1">MAJOR CATEGORY <br>Mechanical Installation/Maintenace & Materials</h3>
+                        <p class="text-gray-400 text-sm">INSTALLATION AND MAINTENANCE SERVICES</p>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur p-6 rounded-xl border border-white/10 text-center">
+                        <i class="fas fa-hard-hat text-safety-orange text-4xl mb-4"></i>
+                        <h3 class="font-bold mb-1">MAJOR CATEGORY <br>Civil Installation/Maintenance & Materials</h3>
+                        <p class="text-gray-400 text-sm">INSTALLATION AND MAINTENANCE SERVICES</p>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur p-6 rounded-xl border border-white/10 text-center">
+                        <i class="fas fa-hard-hat text-safety-orange text-4xl mb-4"></i>
+                        <h3 class="font-bold mb-1">MAJOR CATEGORY<br>Underground Storage Tanks (UST)</h3>
+                        <p class="text-gray-400 text-sm">INSPECTION AND INTEGRITY TEST</p>
+                    </div>
+                     <div class="bg-white/5 backdrop-blur p-6 rounded-xl border border-white/10 text-center">
+                        <i class="fas fa-hard-hat text-safety-orange text-4xl mb-4"></i>
+                        <h3 class="font-bold mb-1">MAJOR CATEGORY<br>Tanker/Truck Tank</h3>
+                        <p class="text-gray-400 text-sm">INSPECTION AND INTEGRITY TEST</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="font-display text-4xl font-bold text-dark-navy mb-4">CEO</h2>
+                    <p class="text-gray-600">Experienced professional driving our success</p>
+                </div>
+
+               <div class="text-center group">
+                    <div class="text-center group">
+                        <div class="relative mb-6 mx-auto w-48 h-48">
+                            <div class="absolute inset-0 bg-safety-orange rounded-full transform rotate-6 group-hover:rotate-12 transition-transform"></div>
+                            <img src="images/CEO.png" 
+                                 class="relative w-full h-full object-cover rounded-full border-4 border-white shadow-lg">
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy">Mr. Ayoola S. Bodunde</h3>
+                        <p class="text-safety-orange font-semibold mb-2">Managing Director/CEO</p>
+                        <p class="text-gray-600 text-sm">8+ years in midstream and downstream operations. Vendors to many companies.</p>
+                    </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SERVICES PAGE ==================== -->
+    <div id="services" class="page">
+        <!-- Hero -->
+        <section class="bg-gradient-to-br from-industrial-blue to-dark-navy text-white py-24">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">Our Services</h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Our services are reliable and follow all safety and quality standards.</p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-1">
+                        <div class="sticky top-24 bg-gray-50 p-6 rounded-xl">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-4">Service Categories</h3>
+                            <div class="space-y-2">
+                                <button onclick="filterServices('all')" class="service-filter active w-full text-left px-4 py-3 rounded-lg bg-safety-orange text-white font-medium transition-all" data-filter="all">
+                                    <i class="fas fa-hard-hat mr-2"></i> All Services
+                                </button>
+                                <button onclick="filterServices('pipeline')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="pipeline">
+                                    <i class="fas fa-tools mr-2"></i> Pipeline Installation
+                                </button>
+                                <button onclick="filterServices('skid')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="skid">
+                                    <i class="fas fa-tools mr-2"></i>Gas Skid Fabrication
+                                </button>
+                                <button onclick="filterServices('plant')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="plant">
+                                    <i class="fas fa-tools mr-2"></i> Gas Plant Construction
+                                </button>
+                                <button onclick="filterServices('maintenance')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="maintenance">
+                                    <i class="fas fa-tools mr-2"></i> Maintenance
+                                </button>
+                                <button onclick="filterServices('inspection')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="inspection">
+                                    <i class="fas fa-tools mr-2"></i> Inspection & Testing
+                                </button>
+                                 <button onclick="filterServices('petrol')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="petrol">
+                                    <i class="fas fa-tools mr-2"></i> Petroleum station Construction
+                                </button>
+                                 <button onclick="filterServices('materials')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="materials">
+                                    <i class="fas fa-tools mr-2"></i> Materials Supply
+                                </button>
+                                 <button onclick="filterServices('safety')" class="service-filter w-full text-left px-4 py-3 rounded-lg hover:bg-gray-200 text-gray-700 font-medium transition-all" data-filter="safety">
+                                    <i class="fas fa-tools mr-2"></i> Safety- FHS Installation
+                                </button>
+                            </div>
+
+                            <div class="mt-8 p-6 bg-dark-navy rounded-xl text-white">
+                                <h4 class="font-bold mb-2">Need Custom Solution?</h4>
+                                <p class="text-sm text-gray-300 mb-4">Contact us for specialized service packages</p>
+                                <button onclick="navigateTo('quote')" class="w-full py-3 bg-safety-orange rounded-lg font-semibold hover:bg-safety-orange/90 transition-colors">
+                                    Get Quote
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Content -->
+                    <div class="lg:col-span-2">
+                        <div id="services-grid" class="space-y-6">
+                            <!-- Pipeline Installation Services -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="pipeline">
+                                <div class="grid md:grid-cols-2">
+                                    <img src="images/IMG-20260225-WA0021.jpg" class="w-full h-64 object-cover">
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 text-safety-orange mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Pipeline Construction</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Pipeline Fabrication and Installation</h3>
+                                        <p class="text-gray-600 mb-4">End-to-end pipeline with design thickness to withstand the LPG pressure exerting in it.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                           <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Pipeline Fabrication</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Installation & Laying</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Coating & painting</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Hydrotesting & Commissioning</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-safety-orange font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gas skid fabrication -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="skid">
+                                <div class="grid md:grid-cols-2">
+                                    <div class="p-8 order-2 md:order-1">
+                                        <div class="flex items-center gap-2 text-industrial-blue mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Gas Skid Fabrication</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Fabrication & Installation</h3>
+                                        <p class="text-gray-600 mb-4">A LPG storage tank with LPG accesories i.e. electric motor, dispenser, protective shed, pipeline installation on an universal channel beam. it can either be moveable or stationed</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Pipeline Installation</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Electric motor</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> LPG Storage Tank</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Universal Channel Beam</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> LPG Dispenser</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Control Panel</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-industrial-blue"></i> Hydrotesting & Commissioning</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-industrial-blue font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                    <img src="images/IMG_20230729_125230_913.jpg" class="w-full h-64 object-cover order-1 md:order-2">
+                                </div>
+                            </div>
+
+                            <!-- Gas plant construction -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="plant">
+                                <div class="grid md:grid-cols-2">
+                                    <img src="images/plant.jpg" class="w-full h-64 object-cover">
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 text-energy-yellow mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Gas Plant Construction</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Civil, Electrical and Mechanical Work</h3>
+                                        <p class="text-gray-600 mb-4">We provide skilled, certified personnel to execute our projects. All personnel undergo rigorous safety training and competency assessments.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Welders & Fabricators</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Riggers & Scaffolders</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Engineers & Inspectors</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> HSE Officers & Medics</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-energy-yellow font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Maintenance -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="maintenance">
+                                <div class="grid md:grid-cols-2">
+                                    <div class="p-8 order-2 md:order-1">
+                                        <div class="flex items-center gap-2 text-green-600 mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Maintenance</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Facilities Maintenance</h3>
+                                        <p class="text-gray-600 mb-4">Comprehensive maintenance services for production facilities, flow stations, and terminals. We offer preventive, corrective, and shutdown maintenance programs.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> Mechanical Maintenance</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> Electrical & Instrumentation</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> Corrosion Protection</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-green-600"></i> Facility Upgrade</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-green-600 font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                    <img src="images/IMG-20231004-WA0008.jpg" class="w-full h-64 object-cover order-1 md:order-2">
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Inspection and Testing -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="inspection">
+                                <div class="grid md:grid-cols-2">
+                                    <img src="images/IMG-20260225-WA0028.jpg" class="w-full h-64 object-cover">
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 text-energy-yellow mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Inspection and Testing</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Testing and Commissioning</h3>
+                                        <p class="text-gray-600 mb-4">Before commissioning, the LPG storage tank, pipeline will be tested to meet satisfactory- Safety Precaution.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Ultrasonic Thickness Measurement (UTM)</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Hydrotesting</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Calibration</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-energy-yellow font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                             <!-- Petroleum Station Construction -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="petrol">
+                                <div class="grid md:grid-cols-2">
+                                    <img src="images/PMS 1.jpg" class="w-full h-64 object-cover">
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 text-energy-yellow mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Petroleum Station Construction</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Construction</h3>
+                                        <p class="text-gray-600 mb-4">Constructing a gas refilling station.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Administrative office</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Tank farm</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Loading Bay and other amenities</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-energy-yellow font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Materials Supply -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="materials">
+                                <div class="grid md:grid-cols-2">
+                                    <img src="images/IMG-20240423-WA0021.jpeg" class="w-full h-64 object-cover">
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 text-energy-yellow mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Materials Supply</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Supply and Installation</h3>
+                                        <p class="text-gray-600 mb-4">We supply the best LPG storage tank and LPG equipments of a good quality and affordable rate.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> LPG Storage Tank</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> LPG Equipments</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Petroleum Accessories</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-energy-yellow font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                             <!-- Fire Hydrant System -->
+                            <div class="service-item bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition-shadow" data-category="safety">
+                                <div class="grid md:grid-cols-2">
+                                    <img src="images/IMG-20230803-WA0010.jpg" class="w-full h-64 object-cover">
+                                    <div class="p-8">
+                                        <div class="flex items-center gap-2 text-energy-yellow mb-2">
+                                            <i class="fas fa-tools"></i>
+                                            <span class="text-sm font-semibold uppercase tracking-wider">Safety</span>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-dark-navy mb-3">Fire Hydrant System</h3>
+                                        <p class="text-gray-600 mb-4">Safety comes before operation- safety is important.</p>
+                                        <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> FHS Installation</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Safety Signs</li>
+                                            <li class="flex items-center gap-2"><i class="fas fa-check text-energy-yellow"></i> Caution Bollard</li>
+                                        </ul>
+                                        <button onclick="navigateTo('quote')" class="text-energy-yellow font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                                            Request Service <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PROJECTS PAGE ==================== -->
+    <div id="projects" class="page">
+        <!-- Hero -->
+        <section class="bg-dark-navy text-white py-24 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+                <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=2000&q=80" class="w-full h-full object-cover">
+            </div>
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">Our Projects</h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Delivering excellence across Nigeria's energy landscape</p>
+            </div>
+        </section>
+
+        <!-- Projects Filter -->
+        <section class="py-12 bg-white border-b">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="filterProjects('all')" class="project-filter active px-6 py-2 rounded-full bg-safety-orange text-white font-medium transition-all" data-filter="all">All Projects</button>
+                    <button onclick="filterProjects('skid')" class="project-filter px-6 py-2 rounded-full border border-gray-300 hover:border-safety-orange font-medium transition-all" data-filter="skid">Gas Skid</button>
+                    <button onclick="filterProjects('plant')" class="project-filter px-6 py-2 rounded-full border border-gray-300 hover:border-safety-orange font-medium transition-all" data-filter="plant">Gas Plant</button>
+                    <button onclick="filterProjects('petrol')" class="project-filter px-6 py-2 rounded-full border border-gray-300 hover:border-safety-orange font-medium transition-all" data-filter="petrol">Petroleum Station</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Grid -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="skid">
+                        <div class="relative h-64">
+                            <img src="images/SKID-2 (1).jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-safety-orange text-white px-3 py-1 rounded text-sm font-semibold">Gas Skid Fabrication</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">RainOil Gas Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4"> Owerri, Imo State • 2024</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">10MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="skid">
+                        <div class="relative h-64">
+                            <img src="images/IMG-20251018-WA0003.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-industrial-blue text-white px-3 py-1 rounded text-sm font-semibold">Gas Skid Fabrication</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Pinnacle Oil and Gas Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4"> Ondo State • 2024</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">10MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="Plant">
+                        <div class="relative h-64">
+                            <img src="images/IMG-20231004-WA0008.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold">Gas Plant Construction</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">RainOil Gas Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4">Obiaruku, Delta State • 2025</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">60MT</span>
+                                 <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="plant">
+                        <div class="relative h-64">
+                            <img src="images/IMG-20230705-WA0016.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-safety-orange text-white px-3 py-1 rounded text-sm font-semibold">Gas Plant Construction</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">AYM Shafa Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4">Zuba, Abuja State • 2022</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">100MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="skid">
+                        <div class="relative h-64">
+                            <img src="images/IMG_20230729_125230_913.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-industrial-blue text-white px-3 py-1 rounded text-sm font-semibold">Gas Skid Fabrication</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">AYM Shafa Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4">Ijoko, Ogun State • 2021</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">10MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="plant">
+                        <div class="relative h-64">
+                            <img src="images/30mt.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold">Gas Plant Construction</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">RainOil Gas Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4"> Abia State • 2023</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">30MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="plant">
+                        <div class="relative h-64">
+                            <img src="images/HYDE 30MT.jpeg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold">Gas Plant Construction</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Hyde Energy</h3>
+                            <p class="text-gray-500 text-sm mb-4"> Abuja State • 2023</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">30MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                     <!-- Project 8 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="petrol">
+                        <div class="relative h-64">
+                            <img src="images/Petrol and Gas.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold">Petroleum Station Construction</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">AYM Shafa Limited</h3>
+                            <p class="text-gray-500 text-sm mb-4"> Abuja State • 2026</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">Petroleum Station and 10MT Gas Skid</span>
+                                <span class="text-blue-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Ongoing</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Project 9 -->
+                    <div class="project-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow" data-category="plant">
+                        <div class="relative h-64">
+                            <img src="images/ARDOVA 30MT.jpg" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-green-600 text-white px-3 py-1 rounded text-sm font-semibold">Gas Plant Construction</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Ardova Plc</h3>
+                            <p class="text-gray-500 text-sm mb-4"> Abeokuta, Ogun State • 2026</p>
+                            <div class="flex items-center justify-between pt-4 border-t">
+                                <span class="text-safety-orange font-semibold">30MT</span>
+                                <span class="text-green-600 text-sm font-medium"><i class="fas fa-check-circle"></i> Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Stats -->
+        <section class="py-20 bg-dark-navy text-white">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-5xl font-display font-bold text-safety-orange mb-2">60+</div>
+                        <div class="text-gray-400">Projects Completed</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-display font-bold text-safety-orange mb-2">#200M+</div>
+                        <div class="text-gray-400">Project Value</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-display font-bold text-safety-orange mb-2">8</div>
+                        <div class="text-gray-400">Years Active</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-display font-bold text-safety-orange mb-2">6+</div>
+                        <div class="text-gray-400">Major Clients</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== GET QUOTE PAGE ==================== -->
+    <div id="quote" class="page">
+        <!-- Hero -->
+        <section class="bg-gradient-to-br from-safety-orange to-orange-600 text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Request a Quote</h1>
+                <p class="text-lg max-w-2xl mx-auto">Get competitive pricing for your mechanical service needs. Our team will respond within 24 hours.</p>
+            </div>
+        </section>
+
+        <!-- Quote Form -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-5xl">
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <!-- Form -->
+                    <div class="lg:col-span-2">
+                        <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Name *</label>
+                                    <input type="text" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Contact Person *</label>
+                                    <input type="text" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                    <input type="email" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                    <input type="tel" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Service Required *</label>
+                                    <select required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none bg-white">
+                                        <option value="">Select Service</option>
+                                        <option value="well-intervention">Consultation</option>
+                                        <option value="pipeline">Pipeline Installation</option>
+                                        <option value="manpower">Materials Supply</option>
+                                        <option value="maintenance">Maintenance Services</option>
+                                        <option value="fabrication">Fabrication</option>
+                                        <option value="other">Other (Specify)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Project Location</label>
+                                    <input type="text" class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none" placeholder="State/Region">
+                                </div>
+                            </div>
+
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Project Timeline</label>
+                                    <select class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none bg-white">
+                                        <option value="">Select Duration</option>
+                                        <option value="immediate">Immediate</option>
+                                        <option value="1-3months">1-3 Months</option>
+                                        <option value="3-6months">3-6 Months</option>
+                                        <option value="6-12months">6-12 Months</option>
+                                        <option value="12months+">12+ Months</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Description *</label>
+                                <textarea required rows="5" class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none" placeholder="Describe your project requirements, scope of work, and any specific technical specifications..."></textarea>
+                            </div>
+
+                            <div class="contact-methods">
+                            <a href="https://wa.me/+2347043787524" class="contact-card whatsapp" target="_blank">
+                                <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                                <div class="contact-details">
+                                    <h4>WhatsApp</h4>
+                                    <p>+234 704 378 7524</p>
+                                </div>
+                            </a>
+                            <a href="https://www.instagram.com/waolacrest?igsh=MTIyZnFvaTg0emVkdQ==" class="contact-card instagram">
+                                <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                                <div class="contact-details">
+                                    <h4>Instagram</h4>
+                                    <p>@IG waolacrest</p>
+                                </div>
+                            </a>
+                         <a href="https://www.facebook.com/share/17MTV85zXF/" class="contact-card facebook">
+                                <div class="contact-icon"><i class="fab fa-facebook"></i></div>
+                                <div class="contact-details">
+                                    <h4>Facebook</h4>
+                                    <p>Waolacrest Nigeria Limited</p>
+                                 </div>
+                            </a>
+                            </div>
+
+
+                            
+
+                            <button type="submit" class="w-full py-4 bg-safety-orange text-white rounded-lg font-bold text-lg uppercase tracking-wider hover:bg-orange-600 transition-all transform hover:scale-[1.02] shadow-lg">
+                                Submit Quote Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Sidebar Info -->
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h3 class="font-display text-xl font-bold text-dark-navy mb-4">Why Request a Quote?</h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-safety-orange mt-1"></i> Competitive pricing within 24 hours</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-safety-orange mt-1"></i> Detailed technical proposal</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-safety-orange mt-1"></i> HSE plan included</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-safety-orange mt-1"></i> Flexible payment terms</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-safety-orange mt-1"></i> Dedicated project manager</li>
+                            </ul>
+                        </div>
+
+                        
+                        <div class="bg-dark-navy text-white p-6 rounded-xl">
+                            <h3 class="font-display text-xl font-bold mb-4">Need Urgent Support?</h3>
+                            <p class="text-gray-300 text-sm mb-4">For emergency services or immediate assistance:</p>
+                            <div class="space-y-3">
+                                <a href="tel:+2348031234567" class="flex items-center gap-3 text-safety-orange hover:text-white transition-colors">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <span class="font-semibold">+234 813 102 6504</span>
+                                </a>
+                                <a href="mailto:emergency@godsfavourtechnical.com" class="flex items-center gap-3 text-safety-orange hover:text-white transition-colors">
+                                    <i class="fas fa-envelope"></i>
+                                    <span class="font-semibold">godsfavourtechnical@gmail.com</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-industrial-blue/10 p-6 rounded-xl border border-industrial-blue/20">
+                            <h3 class="font-display text-lg font-bold text-dark-navy mb-2">Typical Response Time</h3>
+                            <div class="flex items-center gap-4">
+                                <div class="text-4xl font-display font-bold text-industrial-blue">24h</div>
+                                <p class="text-sm text-gray-600">For standard quotes. Complex projects may require 48-72 hours.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== CONTACT US PAGE ==================== -->
+    <div id="contact" class="page">
+        <!-- Hero -->
+        <section class="bg-dark-navy text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto">Reach out to our team for inquiries, support, or mechanical services</p>
+            </div>
+        </section>
+
+        <!-- Contact Info Cards -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-3 gap-8 -mt-32 relative z-10">
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-safety-orange text-center">
+                        <div class="w-16 h-16 bg-safety-orange/10 rounded-full flex items-center justify-center text-safety-orange text-2xl mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Head Office</h3>
+                        <p class="text-gray-600">No. 28, Korede olatunbosun str, oke-aro<br>agbada, Lagos State<br>Nigeria</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-industrial-blue text-center">
+                        <div class="w-16 h-16 bg-industrial-blue/10 rounded-full flex items-center justify-center text-industrial-blue text-2xl mx-auto mb-4">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Phone & Email</h3>
+                        <p class="text-gray-600">
+                            +234 813 102 6504<br>
+                            +234 816 154 9709<br>
+                            godsfavourtechnical@gmail.com
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-green-600 text-center">
+                        <div class="w-16 h-16 bg-green-600/10 rounded-full flex items-center justify-center text-green-600 text-2xl mx-auto mb-4">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-dark-navy mb-2">Working Hours</h3>
+                        <p class="text-gray-600">
+                            Monday - Friday: 8:00 AM - 6:00 PM<br>
+                            Saturday: 9:00 AM - 2:00 PM<br>
+                            24/7 Emergency Support
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form & Map -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                    <!-- Form -->
+                    <div class="bg-white p-8 md:p-10 rounded-2xl shadow-lg">
+                        <h2 class="font-display text-3xl font-bold text-dark-navy mb-2">Send Message</h2>
+                        <p class="text-gray-600 mb-8">We'll get back to you within 24 hours</p>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                    <input type="text" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                    <input type="email" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                                <select required class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none bg-white">
+                                    <option value="">Select subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="services">Service Information</option>
+                                    <option value="quote">Request Quote</option>
+                                    <option value="partnership">Machanical Services</option>
+                                    <option value="careers">Careers</option>
+                                    <option value="complaint">Complaint</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                                <textarea required rows="5" class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-safety-orange focus:outline-none" placeholder="How can we help you?"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-safety-orange text-white rounded-lg font-bold uppercase tracking-wider hover:bg-orange-600 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Map & Additional Info -->
+                    <div class="space-y-8">
+                        <div class="bg-white p-4 rounded-2xl shadow-lg">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127166.8607821228!2d6.9014581!3d4.8155542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1069cf123f9b5f0b%3A0x8d0f8457e4c0a0c0!2sTrans%20Amadi%2C%20Port%20Harcourt!5e0!3m2!1sen!2sng!4v1635959567400!5m2!1sen!2sng" 
+                                    width="100%" 
+                                    height="300" 
+                                    style="border:0; border-radius: 12px;" 
+                                    allowfullscreen="" 
+                                    loading="lazy">
+                            </iframe>
+                        </div>
+
+                        <div class="bg-dark-navy text-white p-8 rounded-2xl shadow-lg">
+                            <h3 class="font-display text-xl font-bold mb-4">Connect With Us</h3>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                                    <i class="fab fa-linkedin-in text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                                    <i class="fab fa-twitter text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                                    <i class="fab fa-facebook-f text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                                    <i class="fab fa-instagram text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-4xl font-bold text-dark-navy mb-4">Frequently Asked Questions</h2>
+                    <div class="pipe-decoration max-w-md mx-auto"></div>
+                </div>
+
+                <div class="space-y-4" id="faq-container">
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-dark-navy">What areas do you operate in?</span>
+                            <i class="fas fa-chevron-down text-safety-orange transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-5 text-gray-600 leading-relaxed">
+                            We operate throughout Nigeria, rapid mobilization to any location.
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-xl overflow-hidden">
+                        <button class="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-dark-navy">How quickly can you mobilize?</span>
+                            <i class="fas fa-chevron-down text-safety-orange transition-transform duration-300"></i>
+                        </button>
+                        <div class="hidden px-6 pb-5 text-gray-600 leading-relaxed">
+                            Standard mobilization is 48-72 hours for manpower. Equipment mobilization depends on complexity but typically ranges from 1-2 weeks. Emergency response is available 24/7.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-navy text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-safety-orange rounded-lg flex items-center justify-center text-white text-xl">
+                            <i class="fas fa-oil-well"></i>
+                        </div>
+                        <div>
+                            <span class="font-display text-lg font-bold block leading-tight">GOD'S FAVOUR</span>
+                            <span class="text-xs text-gray-400">Technical Services Ltd</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        God's Favour Technical Services Limited delivers world-class mechanical services, pipeline construction, and petroleum facility construction/maintenance across Nigeria's energy sector.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-safety-orange transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg font-bold mb-6 text-safety-orange">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" onclick="navigateTo('home')" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('about')" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" onclick="navigateTo('projects')" class="hover:text-white transition-colors">Projects</a></li>
+                        <li><a href="#" onclick="navigateTo('quote')" class="hover:text-white transition-colors">Get Quote</a></li>
+                        <li><a href="#" onclick="navigateTo('contact')" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg font-bold mb-6 text-safety-orange">Services</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Gas Skid Fabrication</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Gas Plant Construction</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Petroleum Station Construction</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Maintenance Services</a></li>
+                        <li><a href="#" onclick="navigateTo('services')" class="hover:text-white transition-colors">Safety- FHS Installation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg font-bold mb-6 text-safety-orange">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-safety-orange mt-1"></i>
+                            <span>No 28, Korede olatunbosun str, oke-aro<br>agbado, Lagos State, Nigeria</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-safety-orange"></i>
+                            <span>+234 813 102 6504</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-safety-orange"></i>
+                            <span>godsfavourtechnical@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+                <p>&copy; 2026 God's Favour Technical Services Limited. All rights reserved.<br>Designed by TimsTech</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                    <a href="#" class="hover:text-white">HSE Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-dark-navy text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 border-l-4 border-safety-orange">
+        <i class="fas fa-check-circle text-safety-orange"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4459270872668950"
+     crossorigin="anonymous"></script>
+     
+    <!-- JavaScript -->
+    <script>
+        // Navigation
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            window.scrollTo(0, 0);
+            
+            // Animate counters if on home page
+            if(pageId === 'home') {
+                animateCounters();
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('menu-overlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Service Filter
+        function filterServices(category) {
+            document.querySelectorAll('.service-filter').forEach(btn => {
+                btn.classList.remove('active', 'bg-safety-orange', 'text-white');
+                btn.classList.add('text-gray-700', 'hover:bg-gray-200');
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active', 'bg-safety-orange', 'text-white');
+                    btn.classList.remove('text-gray-700', 'hover:bg-gray-200');
+                }
+            });
+
+            document.querySelectorAll('.service-item').forEach(item => {
+                if(category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Project Filter
+        function filterProjects(category) {
+            document.querySelectorAll('.project-filter').forEach(btn => {
+                btn.classList.remove('active', 'bg-safety-orange', 'text-white', 'border-safety-orange');
+                btn.classList.add('border-gray-300');
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active', 'bg-safety-orange', 'text-white', 'border-safety-orange');
+                    btn.classList.remove('border-gray-300');
+                }
+            });
+
+            document.querySelectorAll('.project-item').forEach(item => {
+                if(category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Form Handlers
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+            showToast('Quote request submitted successfully! Our team will contact you within 24 hours.');
+            e.target.reset();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Message sent! We will respond shortly.');
+            e.target.reset();
+        }
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if(current >= target) {
+                        counter.textContent = target + (target > 100 ? '+' : '');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if(window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Initialize
+        if(window.location.hash) {
+            const page = window.location.hash.replace('#', '');
+            navigateTo(page);
+        } else {
+            animateCounters();
+        }
+    </script>
+</body>
+</html>
